@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "346755031021",
+    "project_id": "profit-44f3d",
+    "storage_bucket": "profit-44f3d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346755031021:android:ba7a603e4bcb4d659191e4",
+        "android_client_info": {
+          "package_name": "com.profit.profit_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcYQLB1DrEJOqmDgJEztvpkDqfVGoBvJk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

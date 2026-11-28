@@ -1,0 +1,114 @@
+[
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "shortLabel": "N",
+    "colorHex": "#E50914",
+    "icon": "film",
+    "keywords": ["netflix"]
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll",
+    "shortLabel": "CR",
+    "colorHex": "#F47521",
+    "icon": "sparkles",
+    "keywords": ["crunchyroll", "crunchy"]
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "shortLabel": "S",
+    "colorHex": "#1DB954",
+    "icon": "music",
+    "keywords": ["spotify"]
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube Premium",
+    "shortLabel": "YT",
+    "colorHex": "#FF0000",
+    "icon": "play",
+    "keywords": ["youtube", "yt premium"]
+  },
+  {
+    "id": "disney",
+    "name": "Disney+",
+    "shortLabel": "D+",
+    "colorHex": "#113CCF",
+    "icon": "tv",
+    "keywords": ["disney", "disney+", "disney plus"]
+  },
+  {
+    "id": "max",
+    "name": "Max",
+    "shortLabel": "MAX",
+    "colorHex": "#002BE7",
+    "icon": "clapperboard",
+    "keywords": ["hbo", "max"]
+  },
+  {
+    "id": "prime",
+    "name": "Amazon Prime",
+    "shortLabel": "AP",
+    "colorHex": "#00A8E1",
+    "icon": "package",
+    "keywords": ["amazon", "prime"]
+  },
+  {
+    "id": "apple",
+    "name": "Apple / iCloud",
+    "shortLabel": "iC",
+    "colorHex": "#FA243C",
+    "icon": "cloud",
+    "keywords": ["apple", "icloud", "apple music", "apple one"]
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "shortLabel": "AI",
+    "colorHex": "#10A37F",
+    "icon": "bot",
+    "keywords": ["chatgpt", "openai", "gpt", "claude", "gemini"]
+  },
+  {
+    "id": "xbox",
+    "name": "Xbox Game Pass",
+    "shortLabel": "XB",
+    "colorHex": "#107C10",
+    "icon": "gamepad",
+    "keywords": ["xbox", "game pass", "gamepass"]
+  },
+  {
+    "id": "playstation",
+    "name": "PlayStation Plus",
+    "shortLabel": "PS",
+    "colorHex": "#003791",
+    "icon": "gamepad2",
+    "keywords": ["playstation", "ps plus", "psn"]
+  },
+  {
+    "id": "gym",
+    "name": "Gimnasio",
+    "shortLabel": "GYM",
+    "colorHex": "#F59E0B",
+    "icon": "dumbbell",
+    "keywords": ["gym", "gimnasio", "smartfit"]
+  },
+  {
+    "id": "internet",
+    "name": "Internet / Wi-Fi",
+    "shortLabel": "NET",
+    "colorHex": "#3B82F6",
+    "icon": "wifi",
+    "keywords": ["internet", "wifi", "wi-fi", "tigo", "claro", "cable"]
+  },
+  {
+    "id": "utilities",
+    "name": "Luz / Agua",
+    "shortLabel": "LUZ",
+    "colorHex": "#EAB308",
+    "icon": "zap",
+    "keywords": ["luz", "energia", "enee", "agua", "sanaa"]
+  }
+]

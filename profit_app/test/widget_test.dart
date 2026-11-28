@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:profit_app/core/utils/money.dart';
 import 'package:profit_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Money Utility Tests', () {
+    test('format correctly formats HNL cents', () {
+      expect(Money.format(25000, 'HNL'), 'L 250.00');
+      expect(Money.format(105050, 'HNL'), 'L 1,050.50');
+      expect(Money.format(0, 'HNL'), 'L 0.00');
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('format correctly formats USD cents', () {
+      expect(Money.format(1299, 'USD'), '\$ 12.99');
+      expect(Money.format(500000, 'USD'), '\$ 5,000.00');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('formatCompact formats large numbers', () {
+      expect(Money.formatCompact(150000, 'HNL'), 'L 1.5k');
+      expect(Money.formatCompact(250000000, 'HNL'), 'L 2.5M');
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('parse correctly converts string to cents', () {
+      expect(Money.parse('250.00'), 25000);
+      expect(Money.parse('1,250.50'), 125050);
+      expect(Money.parse('invalid'), isNull);
+    });
+  });
+
+  testWidgets('ProfitApp builds within ProviderScope smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: ProfitApp(),
+      ),
+    );
+    expect(find.byType(ProfitApp), findsOneWidget);
   });
 }

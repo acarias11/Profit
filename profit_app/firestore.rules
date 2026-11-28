@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if false;
+
+      match /transactions/{txId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.type in ['income', 'expense']
+          && request.resource.data.amountCents is int
+          && request.resource.data.amountCents > 0
+          && request.resource.data.status in ['confirmed', 'pending']
+          && request.resource.data.source in ['manual', 'ai', 'ocr', 'schedule']
+          && request.resource.data.dateKey is string
+          && request.resource.data.monthKey is string
+          && request.resource.data.weekKey is string;
+      }
+
+      match /goals/{goalId}/contributions/{contributionId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /{collection}/{docId} {
+        allow read, write: if isOwner(uid)
+          && collection in [
+            'categories',
+            'contexts',
+            'schedules',
+            'goals',
+            'envelopes',
+            'deviceTokens'
+          ];
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-package com.example.profit_app
+package com.profit.profit_app
 
 import io.flutter.embedding.android.FlutterActivity
 
