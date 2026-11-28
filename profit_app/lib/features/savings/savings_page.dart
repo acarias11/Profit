@@ -60,22 +60,6 @@ class SavingsPage extends ConsumerWidget {
           'Ahorro',
           style: GoogleFonts.inter(fontWeight: FontWeight.w700),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Crear meta',
-            onPressed: uid == null
-                ? null
-                : () => _showGoalDialog(
-                    context,
-                    ref,
-                    uid,
-                    currency,
-                    null,
-                    makePrimary: primaryGoal == null,
-                  ),
-            icon: const Icon(LucideIcons.plus, color: AppColors.income),
-          ),
-        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
@@ -231,7 +215,7 @@ class SavingsPage extends ConsumerWidget {
             ),
           const SizedBox(height: 22),
           _SectionHeading(
-            title: 'Sobres de este mes',
+            title: 'Límites para gastos de este mes',
             action: IconButton(
               tooltip: 'Agregar sobre',
               onPressed: uid == null
@@ -540,31 +524,17 @@ class _EnvelopeCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Column(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  categoryName,
-                  style: GoogleFonts.inter(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              categoryName,
+              style: GoogleFonts.inter(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
               ),
-              IconButton(
-                tooltip: 'Editar sobre',
-                visualDensity: VisualDensity.compact,
-                onPressed: onEdit,
-                icon: const Icon(LucideIcons.pencil, size: 17),
-              ),
-              IconButton(
-                tooltip: 'Eliminar sobre',
-                visualDensity: VisualDensity.compact,
-                onPressed: onDelete,
-                icon: const Icon(LucideIcons.trash2, size: 17),
-              ),
-            ],
+            ),
           ),
+          const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -754,7 +724,7 @@ Future<void> _showGoalDialog(
                       : 'Fecha límite: ${_pickerDateKey(deadline!)}',
                 ),
               ),
-              if (goal != null || !makePrimary)
+              if (!(goal?.isPrimary ?? false) && !makePrimary)
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
                   value: isPrimary,
@@ -802,6 +772,37 @@ Future<void> _showGoalDialog(
 
   if (result == true) {
     try {
+      // Solo puede haber una meta principal: la anterior pasa a "Otras metas".
+      final current =
+          ref.read(savingsGoalsProvider).valueOrNull ?? const <SavingsGoal>[];
+      // Datos más recientes de la meta editada (conserva su avance).
+      final latest = goal == null
+          ? null
+          : current.where((g) => g.id == goal.id).firstOrNull;
+      if (isPrimary) {
+        for (final other in current) {
+          if (other.isPrimary && other.id != (goal?.id ?? '')) {
+            await ref
+                .read(savingsRepositoryProvider)
+                .saveGoal(
+                  uid,
+                  SavingsGoal(
+                    id: other.id,
+                    name: other.name,
+                    targetCents: other.targetCents,
+                    savedCents: other.savedCents,
+                    currency: other.currency,
+                    deadlineKey: other.deadlineKey,
+                    isPrimary: false,
+                    icon: other.icon,
+                    colorHex: other.colorHex,
+                    archived: other.archived,
+                    createdAt: other.createdAt,
+                  ),
+                );
+          }
+        }
+      }
       await ref
           .read(savingsRepositoryProvider)
           .saveGoal(
@@ -810,7 +811,7 @@ Future<void> _showGoalDialog(
               id: goal?.id ?? '',
               name: nameController.text.trim(),
               targetCents: Money.parse(targetController.text)!,
-              savedCents: goal?.savedCents ?? 0,
+              savedCents: latest?.savedCents ?? goal?.savedCents ?? 0,
               currency: currency,
               deadlineKey: deadline == null ? null : _pickerDateKey(deadline!),
               isPrimary: isPrimary,

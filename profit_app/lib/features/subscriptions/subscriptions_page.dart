@@ -410,7 +410,7 @@ class _SubscriptionTile extends StatelessWidget {
                   GestureDetector(
                     onTap: onMarkUsed,
                     child: Text(
-                      'Marcar "La usé"',
+                      'Activo',
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
